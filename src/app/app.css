@@ -1,0 +1,7 @@
+.menu { display: flex; gap: 8px; padding: 12px 24px; background: #1b1b2f; }
+.menu a { color: #fff; text-decoration: none; padding: 6px 14px; border-radius: 6px; }
+.menu a:hover { background: #262640; }
+.menu a.actif { background: #dd0031; }
+.menu button { background: #dd0031; color: #fff; border: none; padding: 6px 14px; border-radius: 6px; cursor: pointer; }
+main { padding: 24px; }
+.pied-page-placeholder { height: 60px; background: #f0f0f0; }

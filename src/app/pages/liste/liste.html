@@ -1,1 +1,15 @@
-<p>liste works!</p>
+<div class="controls">
+    <input [(ngModel)]="recherche" placeholder="Rechercher un événement...">
+    <select [(ngModel)]="tri">
+      <option value="asc">Titre A → Z</option>
+      <option value="desc">Titre Z → A</option>
+    </select>
+  </div>
+  
+  <section class="liste-evenements">
+    @for (e of evenements() | filtreEvenements:recherche | triEvenements:tri; track e.id) {
+      <app-carte-evenement [evenement]="e" />
+    } @empty {
+      <p class="liste-vide">Aucun événement ne correspond à la recherche.</p>
+    }
+  </section>

@@ -1,0 +1,27 @@
+<app-en-tete></app-en-tete>
+
+<nav class="menu">
+  <a routerLink="/" routerLinkActive="actif" [routerLinkActiveOptions]="{ exact: true }">Accueil</a>
+  <a routerLink="/evenements" routerLinkActive="actif">Catalogue</a>
+  <a routerLink="/mes-reservations" routerLinkActive="actif">
+    Mes réservations ({{ nbReservations }})
+  </a>
+  <a routerLink="/nouvel-evenement" routerLinkActive="actif">Nouvel événement</a>
+  @if (session.connecte()) {
+    <button (click)="deconnecter()">Déconnexion ({{ session.nom() }})</button>
+  } @else {
+    <a routerLink="/connexion" routerLinkActive="actif">Connexion</a>
+  }
+</nav>
+
+<main>
+  <router-outlet />
+</main>
+
+@defer (on viewport) {
+  <app-pied-page></app-pied-page>
+} @placeholder {
+  <div class="pied-page-placeholder">...</div>
+} @loading {
+  <p>Chargement...</p>
+}

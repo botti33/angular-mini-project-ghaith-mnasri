@@ -1,1 +1,7 @@
-<p>carte-evenement works!</p>
+<article class="carte-evenement">
+    <h2>{{ evenement.titre }}</h2>
+    <app-badge-categorie [categorie]="evenement.categorie" />
+    <p>Lieu : {{ evenement.lieu }}</p>
+    <p>{{ evenement | etatPlaces }}</p>
+    <a [routerLink]="['/evenements', evenement.id]">Voir le détail</a>
+  </article>

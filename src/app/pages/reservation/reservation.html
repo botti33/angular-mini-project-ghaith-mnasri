@@ -1,1 +1,52 @@
-<p>reservation works!</p>
+@if (evenement) {
+    <h1>Réserver : {{ evenement.titre }}</h1>
+  
+    @if (confirmation) {
+      <p class="succes">{{ confirmation }}</p>
+      <a routerLink="/mes-reservations">Voir mes réservations</a>
+    } @else if (reservations.estReserve(evenement.id, session.email())) {
+      <p class="succes">Vous avez déjà réservé pour cet événement.</p>
+      <a routerLink="/mes-reservations">Voir mes réservations</a>
+    } @else {
+      <p>Places restantes : {{ placesRestantes }}</p>
+  
+      <form [formGroup]="form" (ngSubmit)="soumettre()">
+        <label>Nom complet <input formControlName="nomParticipant" placeholder="Prénom Nom"></label>
+        @if (form.get('nomParticipant')?.invalid && form.get('nomParticipant')?.touched) {
+          <p class="erreur">Au moins deux mots (prénom et nom).</p>
+        }
+  
+        <label>Email <input formControlName="email" readonly></label>
+        @if (form.get('email')?.invalid && form.get('email')?.touched) {
+          <p class="erreur">Email invalide.</p>
+        }
+  
+        <label>Téléphone (facultatif) <input formControlName="telephone" placeholder="12345678"></label>
+        @if (form.get('telephone')?.invalid && form.get('telephone')?.touched) {
+          <p class="erreur">8 chiffres exactement.</p>
+        }
+  
+        <label>Nombre de places <input type="number" formControlName="nbPlaces"></label>
+        @if (form.get('nbPlaces')?.invalid && form.get('nbPlaces')?.touched) {
+          <p class="erreur">Nombre invalide (max : {{ placesRestantes }}).</p>
+        }
+  
+        <label>Motivation <textarea formControlName="motivation" placeholder="Pourquoi voulez-vous participer ?"></textarea></label>
+        @if (form.get('motivation')?.invalid && form.get('motivation')?.touched) {
+          <p class="erreur">Au moins 20 caractères.</p>
+        }
+  
+        <label>
+          <input type="checkbox" formControlName="conditions">
+          J'accepte les conditions
+        </label>
+        @if (form.get('conditions')?.invalid && form.get('conditions')?.touched) {
+          <p class="erreur">Vous devez accepter les conditions.</p>
+        }
+  
+        <button type="submit" [disabled]="form.invalid">Réserver</button>
+      </form>
+    }
+  } @else {
+    <p>Cet événement n'existe pas.</p>
+  }

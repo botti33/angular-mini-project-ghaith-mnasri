@@ -1,9 +1,15 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Evenement } from '../../modeles/evenement';
+import { BadgeCategorie } from '../badge-categorie/badge-categorie';
+import { EtatPlacesPipe } from '../../pipes/etat-places-pipe';
 
 @Component({
-  imports: [],
   selector: 'app-carte-evenement',
-  styleUrl: './carte-evenement.css',
+  imports: [RouterLink, BadgeCategorie, EtatPlacesPipe],
   templateUrl: './carte-evenement.html',
+  styleUrl: './carte-evenement.css'
 })
-export class CarteEvenement {}
+export class CarteEvenement {
+  @Input() evenement!: Evenement;
+}
