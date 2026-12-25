@@ -20,6 +20,13 @@ export const routes: Routes = [
     title: 'Mes réservations'
   },
   {
+    path: 'favoris',
+    loadComponent: () =>
+      import('./pages/favoris/favoris').then(m => m.MesFavoris),
+    canActivate: [authGuard],
+    title: 'Mes favoris'
+  },
+  {
     path: 'evenements/:id/reservation',
     loadComponent: () =>
       import('./pages/reservation/reservation').then(m => m.Reservation),

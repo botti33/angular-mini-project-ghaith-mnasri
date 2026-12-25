@@ -1,2 +1,13 @@
 h1 { margin-bottom: 8px; }
 a { color: #dd0031; font-weight: bold; }
+
+.btn-favori {
+  background: #fff;
+  color: #dd0031;
+  border: 1px solid #dd0031;
+  border-radius: 6px;
+  padding: 6px 14px;
+  cursor: pointer;
+  margin-right: 8px;
+}
+.btn-favori:hover { background: #dd0031; color: #fff; }

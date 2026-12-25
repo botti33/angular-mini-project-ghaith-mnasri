@@ -6,6 +6,9 @@
   <a routerLink="/mes-reservations" routerLinkActive="actif">
     Mes réservations ({{ nbReservations }})
   </a>
+  <a routerLink="/favoris" routerLinkActive="actif">
+    Favoris ({{ nbFavoris }})
+  </a>
   <a routerLink="/nouvel-evenement" routerLinkActive="actif">Nouvel événement</a>
   @if (session.connecte()) {
     <button (click)="deconnecter()">Déconnexion ({{ session.nom() }})</button>

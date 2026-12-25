@@ -1,0 +1,19 @@
+.carte-favori {
+    border: 1px solid #ddd;
+    border-left: 4px solid #dd0031;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    max-width: 520px;
+  }
+  .carte-favori h2 { margin: 0 0 6px; font-size: 1.1rem; color: #1b1b2f; }
+  .carte-favori a { color: #dd0031; text-decoration: none; font-weight: bold; }
+  .carte-favori button {
+    background: #fff;
+    color: #c3002f;
+    border: 1px solid #c3002f;
+    border-radius: 6px;
+    padding: 6px 14px;
+    cursor: pointer;
+    margin-left: 8px;
+  }

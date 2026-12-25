@@ -1,3 +1,15 @@
 .carte-evenement { border: 1px solid #ddd; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
 .carte-evenement h2 { margin: 0; font-size: 18px; }
 .carte-evenement a { color: #dd0031; text-decoration: none; font-weight: bold; }
+
+.btn-favori {
+  background: #fff;
+  color: #dd0031;
+  border: 1px solid #dd0031;
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+  font-size: 13px;
+  align-self: flex-start;
+}
+.btn-favori:hover { background: #dd0031; color: #fff; }

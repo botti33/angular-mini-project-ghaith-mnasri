@@ -1,1 +1,2 @@
-input, select, button { display: block; margin: 8px 0; padding: 8px; }
+input, button { display: block; margin: 8px 0; padding: 8px; }
+.erreur { color: #dd0031; font-size: 13px; margin: 4px 0; }

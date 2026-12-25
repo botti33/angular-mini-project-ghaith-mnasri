@@ -1,7 +1,17 @@
 <article class="carte-evenement">
-    <h2>{{ evenement.titre }}</h2>
-    <app-badge-categorie [categorie]="evenement.categorie" />
-    <p>Lieu : {{ evenement.lieu }}</p>
-    <p>{{ evenement | etatPlaces }}</p>
-    <a [routerLink]="['/evenements', evenement.id]">Voir le détail</a>
-  </article>
+  <h2>{{ evenement.titre }}</h2>
+  <app-badge-categorie [categorie]="evenement.categorie" />
+  <p>Lieu : {{ evenement.lieu }}</p>
+  <p>{{ evenement | etatPlaces }}</p>
+  <a [routerLink]="['/evenements', evenement.id]">Voir le détail</a>
+
+  @if (session.connecte()) {
+    <button class="btn-favori" (click)="favoris.basculer(evenement.id, session.email())">
+      @if (favoris.estFavori(evenement.id, session.email())) {
+        ★ Retirer des favoris
+      } @else {
+        ☆ Ajouter aux favoris
+      }
+    </button>
+  }
+</article>

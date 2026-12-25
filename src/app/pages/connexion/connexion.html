@@ -1,7 +1,10 @@
 <h1>Connexion</h1>
+
 <input [(ngModel)]="email" placeholder="Votre email">
-<select [(ngModel)]="role">
-  <option value="etudiant">Étudiant</option>
-  <option value="organisateur">Organisateur</option>
-</select>
-<button (click)="seConnecter()" [disabled]="!email">Se connecter</button>
+<input type="password" [(ngModel)]="motDePasse" placeholder="Mot de passe">
+
+@if (erreur) {
+  <p class="erreur">{{ erreur }}</p>
+}
+
+<button (click)="seConnecter()" [disabled]="!email || !motDePasse">Se connecter</button>

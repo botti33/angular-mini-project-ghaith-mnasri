@@ -1,14 +1,24 @@
 @if (evenement) {
-    <h1>{{ evenement.titre }}</h1>
-    <app-badge-categorie [categorie]="evenement.categorie" />
-    <p>{{ evenement.description }}</p>
-    <p>Lieu : {{ evenement.lieu }}</p>
-    <p>{{ evenement | etatPlaces }}</p>
-  
-    @if (session.connecte() && evenement.placesReservees < evenement.capacite) {
-      <a [routerLink]="['/evenements', evenement.id, 'reservation']">S'inscrire</a>
-    }
-  } @else {
-    <p>Cet événement n'existe pas.</p>
+  <h1>{{ evenement.titre }}</h1>
+  <app-badge-categorie [categorie]="evenement.categorie" />
+  <p>{{ evenement.description }}</p>
+  <p>Lieu : {{ evenement.lieu }}</p>
+  <p>{{ evenement | etatPlaces }}</p>
+
+  @if (session.connecte()) {
+    <button class="btn-favori" (click)="favoris.basculer(evenement.id, session.email())">
+      @if (favoris.estFavori(evenement.id, session.email())) {
+        ★ Retirer des favoris
+      } @else {
+        ☆ Ajouter aux favoris
+      }
+    </button>
   }
-  <a routerLink="/evenements">← Retour au catalogue</a>
+
+  @if (session.connecte() && evenement.placesReservees < evenement.capacite) {
+    <a [routerLink]="['/evenements', evenement.id, 'reservation']">S'inscrire</a>
+  }
+} @else {
+  <p>Cet événement n'existe pas.</p>
+}
+<a routerLink="/evenements">← Retour au catalogue</a>

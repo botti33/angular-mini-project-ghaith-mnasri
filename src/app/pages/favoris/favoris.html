@@ -1,0 +1,14 @@
+<h1>Mes favoris</h1>
+<p>Bonjour {{ session.nom() }}</p>
+
+@for (f of mesFavoris; track f.evenementId) {
+  <article class="carte-favori">
+    <h2>{{ getEvenement(f.evenementId).titre }}</h2>
+    <app-badge-categorie [categorie]="getEvenement(f.evenementId).categorie" />
+    <p>{{ getEvenement(f.evenementId) | etatPlaces }}</p>
+    <a [routerLink]="['/evenements', f.evenementId]">Voir le détail</a>
+    <button (click)="favoris.retirer(f.evenementId, f.email)">Retirer des favoris</button>
+  </article>
+} @empty {
+  <p>Aucun favori. <a routerLink="/evenements">Parcourir le catalogue</a></p>
+}

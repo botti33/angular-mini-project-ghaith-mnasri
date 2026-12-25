@@ -2,6 +2,7 @@ import { Component, Input, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Evenements } from '../../services/evenements';
 import { Session } from '../../services/session';
+import { Favoris } from '../../services/favoris';
 import { Evenement } from '../../modeles/evenement';
 import { BadgeCategorie } from '../../composants/badge-categorie/badge-categorie';
 import { EtatPlacesPipe } from '../../pipes/etat-places-pipe';
@@ -15,6 +16,7 @@ import { EtatPlacesPipe } from '../../pipes/etat-places-pipe';
 export class Detail {
   private evenementsService = inject(Evenements);
   session = inject(Session);
+  favoris = inject(Favoris);
 
   @Input() id = '';
 
